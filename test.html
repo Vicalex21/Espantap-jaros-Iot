@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Conexión ESP32</title>
+</head>
+<body>
+    <h1>Prueba de Conexión</h1>
+    <button onclick="probar()">Probar Conexión</button>
+    <pre id="resultado"></pre>
+
+    <script>
+        async function probar() {
+            try {
+                const res = await fetch('/estado');
+                const data = await res.json();
+                document.getElementById('resultado').textContent = JSON.stringify(data, null, 2);
+                alert('✅ CONEXIÓN EXITOSA');
+            } catch(e) {
+                document.getElementById('resultado').textContent = 'ERROR: ' + e.message;
+                alert('❌ ERROR: ' + e.message);
+            }
+        }
+        
+        // Probar automáticamente
+        probar();
+    </script>
+</body>
+</html>

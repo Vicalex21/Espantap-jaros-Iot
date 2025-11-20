@@ -1,0 +1,209 @@
+/* ====== ESTILOS GENERALES ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #a8dadc);
+  color: #023047;
+  text-align: center;
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+
+/* ====== HEADER ====== */
+header {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  color: white;
+  padding: 20px 0;
+  font-size: 1.8em;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  letter-spacing: 1px;
+}
+
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  padding: 30px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== DATOS ====== */
+.data {
+  font-size: 1.2em;
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.data:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.data b {
+  color: #1976d2;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.data span {
+  color: #023047;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+.data small {
+  display: block;
+  margin-top: 5px;
+  color: #666;
+  font-size: 0.9em;
+}
+
+/* ====== BARRA DE PROGRESO ====== */
+.bar-container {
+  width: 90%;
+  background: #e0e0e0;
+  border-radius: 12px;
+  margin: 15px auto;
+  height: 22px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.bar {
+  height: 22px;
+  width: 0%;
+  background: linear-gradient(90deg, #f44336, #ff9800, #4caf50);
+  transition: width 0.8s ease-in-out;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.bar-agua {
+  background: linear-gradient(90deg, #f44336, #2196f3, #03a9f4) !important;
+}
+
+/* ====== CONTROLES ====== */
+.controls {
+  margin: 30px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.on {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+}
+
+.off {
+  background: linear-gradient(135deg, #c62828, #d32f2f);
+}
+
+.sound {
+  background: linear-gradient(135deg, #f57c00, #fb8c00);
+}
+
+.auto {
+  background: linear-gradient(135deg, #0288d1, #039be5);
+  transition: background 0.3s ease;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  font-size: 0.95em;
+  margin-top: 30px;
+  color: #666;
+  padding-top: 20px;
+  border-top: 2px solid #e0e0e0;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+#ipAddress {
+  font-weight: bold;
+  color: #1976d2;
+  font-family: 'Courier New', monospace;
+}
+
+.timestamp {
+  font-size: 0.85em;
+  color: #999;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 600px) {
+  header {
+    font-size: 1.4em;
+    padding: 15px 10px;
+  }
+
+  .container {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  .data {
+    font-size: 1em;
+    padding: 12px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 0.9em;
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+/* ====== ANIMACIONES ADICIONALES ====== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.data span[id="movimiento"] {
+  animation: pulse 2s infinite;
+}

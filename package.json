@@ -1,0 +1,19 @@
+{
+  "name": "riego-inteligente-esp32",
+  "version": "1.0.0",
+  "description": "Interfaz web para sistema de riego inteligente con ESP32",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "esp32",
+    "riego",
+    "iot"
+  ],
+  "author": "Vicho",
+  "license": "MIT",
+  "dependencies": {
+    "mysql2": "^3.15.3"
+  }
+}

@@ -1,0 +1,42 @@
+// ====== SOLUCIÓN: REEMPLAZA LA FUNCIÓN handleEstado() EN TU ARDUINO ======
+
+void handleEstado() {
+  int humedadSuelo = leerPromedio(SENSOR_PIN);
+  float temperatura = dht.readTemperature();
+  float humedadAire = dht.readHumidity();
+
+  String json = "{";
+  json += "\"humedad\":" + String(humedadSuelo) + ",";
+  
+  // Manejar temperatura NaN
+  if (isnan(temperatura)) {
+    json += "\"temp\":null,";
+  } else {
+    json += "\"temp\":" + String(temperatura) + ",";
+  }
+  
+  // Manejar humedad del aire NaN
+  if (isnan(humedadAire)) {
+    json += "\"humAire\":null,";
+  } else {
+    json += "\"humAire\":" + String(humedadAire) + ",";
+  }
+  
+  json += "\"bomba\":" + String(bombaEncendida ? "true" : "false") + ",";
+  json += "\"movimiento\":" + String(movimientoDetectado ? "true" : "false");
+  json += "}";
+  
+  server.send(200, "application/json", json);
+}
+
+// ====== EXPLICACIÓN ======
+// El problema es que cuando el DHT11 no puede leer datos, devuelve NaN (Not a Number)
+// NaN no es válido en JSON, por eso da error "Unexpected token 'a'"
+// La solución es verificar con isnan() y enviar null en su lugar
+//
+// ====== OTRA CAUSA COMÚN ======
+// - Verifica que el DHT11 esté bien conectado:
+//   * VCC -> 3.3V
+//   * GND -> GND  
+//   * DATA -> Pin 4
+// - Puede que necesites una resistencia pull-up de 10kΩ entre VCC y DATA

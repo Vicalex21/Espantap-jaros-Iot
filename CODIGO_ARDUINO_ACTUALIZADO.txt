@@ -1,0 +1,37 @@
+// ====== AGREGAR ESTAS LÍNEAS EN TU CÓDIGO ARDUINO ======
+
+// === 1. En la sección de PINES, agrega: ===
+#define AGUA_PIN 35    // Sensor de nivel de agua (usa un pin analógico libre)
+
+// === 2. En la función handleEstado(), modifica el JSON para incluir nivelAgua: ===
+
+void handleEstado() {
+  int humedadSuelo = leerPromedio(SENSOR_PIN);
+  int nivelAgua = leerPromedio(AGUA_PIN);  // <-- NUEVA LÍNEA
+  float temperatura = dht.readTemperature();
+  float humedadAire = dht.readHumidity();
+
+  String json = "{";
+  json += "\"humedad\":" + String(humedadSuelo) + ",";
+  json += "\"nivelAgua\":" + String(nivelAgua) + ",";  // <-- NUEVA LÍNEA
+  json += "\"temp\":" + String(temperatura) + ",";
+  json += "\"humAire\":" + String(humedadAire) + ",";
+  json += "\"bomba\":" + String(bombaEncendida ? "true" : "false") + ",";
+  json += "\"movimiento\":" + String(movimientoDetectado ? "true" : "false");
+  json += "}";
+  server.send(200, "application/json", json);
+}
+
+// ====== CONEXIONES DEL SENSOR DE NIVEL DE AGUA ======
+// 
+// Sensor de nivel de agua → ESP32
+// ---------------------------------
+// VCC (o +)  → 3.3V del ESP32
+// GND (o -)  → GND del ESP32
+// S (Signal) → Pin 35 del ESP32 (o el pin analógico que elijas)
+//
+// Nota: El sensor de nivel de agua funciona igual que el YL-69:
+// - Valores bajos = poco agua
+// - Valores altos = mucho agua
+//
+// ====== FIN DE LAS MODIFICACIONES ======

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>🌿 Riego Inteligente ESP32</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>🌿 Panel de Riego Inteligente</header>
+  
+  <div class="container">
+    <!-- Humedad del suelo -->
+    <div class="data">
+      <b>💧 Humedad del suelo:</b> 
+      <span id="humedad">--</span><br>
+      <small id="descripcionHumedad">Cargando...</small>
+      <div class="bar-container">
+        <div id="barraHumedad" class="bar"></div>
+      </div>
+    </div>
+
+    <!-- Nivel de agua -->
+    <div class="data">
+      <b>💦 Nivel de agua:</b> 
+      <span id="nivelAgua">--</span><br>
+      <small id="descripcionAgua">Cargando...</small>
+      <div class="bar-container">
+        <div id="barraNivelAgua" class="bar bar-agua"></div>
+      </div>
+    </div>
+
+    <!-- Temperatura -->
+    <div class="data">
+      <b>🌡️ Temperatura:</b> 
+      <span id="temp">--</span> °C
+    </div>
+
+    <!-- Humedad del aire -->
+    <div class="data">
+      <b>💨 Humedad del aire:</b> 
+      <span id="humedadAire">--</span> %
+    </div>
+
+    <!-- Estado de bomba -->
+    <div class="data">
+      <b>🚰 Estado de bomba:</b> 
+      <span id="bomba">--</span>
+    </div>
+
+    <!-- Controles de bomba -->
+    <div class="controls">
+      <button onclick="controlarBomba('on')" class="btn on">Encender bomba</button>
+      <button onclick="controlarBomba('off')" class="btn off">Apagar bomba</button>
+      <button onclick="cambiarModo()" class="btn auto" id="btnModo">🤖 Modo Automático</button>
+    </div>
+
+    <!-- Movimiento -->
+    <div class="data">
+      <b>👀 Movimiento:</b> 
+      <span id="movimiento">--</span>
+    </div>
+
+    <!-- Control sensor ultrasónico -->
+    <div class="controls">
+      <button onclick="cambiarSensorUltrasonico()" class="btn" id="btnSensor" data-estado="true" style="background: linear-gradient(135deg, #f77062 0%, #fe5196 100%);">🔴 Desactivar Sensor</button>
+    </div>
+
+    <!-- Estado del Servo -->
+    <div class="data">
+      <b>🔄 Estado Servo Motor:</b> 
+      <span id="estadoServo">--</span>
+    </div>
+
+    <!-- Controles servo -->
+    <div class="controls">
+      <button onclick="controlarServo('on')" class="btn" id="btnServoOn" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">🔄 Encender Servo</button>
+      <button onclick="controlarServo('off')" class="btn" id="btnServoOff" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">⏹️ Apagar Servo</button>
+    </div>
+
+    <!-- Historial -->
+    <div class="controls">
+      <a href="/historial.html" class="btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-decoration: none; display: inline-block; text-align: center;">📊 Ver Historial</a>
+    </div>
+
+    <footer>
+      <p>IP del ESP32: <span id="ipAddress">Cargando...</span></p>
+      <p class="timestamp">Última actualización: <span id="lastUpdate">--</span></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
